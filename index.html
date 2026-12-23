@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>지구 좌표 탐험대 — 위도·경도 게임</title>
+<meta name="description" content="3D 지구본에서 위도와 경도를 찾고, 6대륙 5대양을 배우는 초등 6학년 사회 게임">
+<meta name="theme-color" content="#0B1B33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="지구 좌표 탐험대">
+<meta property="og:description" content="3D 지구본으로 배우는 위도·경도와 6대륙 5대양">
+<meta property="og:url" content="https://globe-explorer.vercel.app/">
+<meta property="og:image" content="https://globe-explorer.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="지구 좌표 탐험대">
+<meta name="twitter:description" content="3D 지구본으로 배우는 위도·경도와 6대륙 5대양">
+<meta name="twitter:image" content="https://globe-explorer.vercel.app/og-image.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/globe.gl@2.41.4/dist/globe.gl.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<header>
+  <button type="button" id="logo" class="logo"><img src="/favicon.svg" alt="" width="32" height="32"><span>지구 좌표 탐험대</span></button>
+  <div class="tools" role="group" aria-label="도구">
+    <button type="button" id="t-sound" title="효과음" aria-label="효과음">🔔</button>
+    <button type="button" id="t-voice" title="읽어주기" aria-label="읽어주기">🗣️</button>
+    <button type="button" id="t-spin" title="지구 돌리기" aria-label="지구 돌리기">🔄</button>
+    <button type="button" id="t-light" title="밝은 화면" aria-label="밝은 화면">☀️</button>
+  </div>
+</header>
+
+<nav aria-label="놀이 고르기">
+  <button type="button" data-mode="search">🔍 좌표 검색</button>
+  <button type="button" data-mode="hunt">🎯 좌표 사냥</button>
+  <button type="button" data-mode="read">📖 좌표 읽기</button>
+  <button type="button" data-mode="region">🌏 대륙·<wbr>대양</button>
+  <button type="button" data-mode="learn">💡 개념 배우기</button>
+</nav>
+
+<main>
+  <section class="stage">
+    <div id="globe"></div>
+    <p id="loading" role="status">지도 자료를 불러오는 중…</p>
+  </section>
+  <aside id="panel"></aside>
+</main>
+
+<dialog id="mapbox">
+  <div class="map-head"><strong>가까이 보기</strong><button type="button" id="map-close" class="btn">닫기 ✕</button></div>
+  <div id="leaflet"></div>
+</dialog>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>
